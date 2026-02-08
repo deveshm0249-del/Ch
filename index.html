@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day ❤️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #3e1f0d, #7b3f1d);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+    }
+
+    .container {
+        z-index: 2;
+        padding: 20px;
+        animation: fadeIn 2s ease;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+        color: #ffddb3;
+    }
+
+    p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        background: #ffb703;
+        color: #3e1f0d;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ffd166;
+        transform: scale(1.05);
+    }
+
+    /* Chocolate Rain */
+    .choco {
+        position: absolute;
+        top: -50px;
+        font-size: 30px;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🍫 Happy Chocolate Day 🍫</h1>
+    <h2>Ishu ❤️</h2>
+    <p>
+        Just like chocolate makes everything better,<br>
+        you make my life sweeter every single day 💕<br><br>
+        This Chocolate Day, I just want to say —<br>
+        **you are my favorite chocolate forever** 🍫🥰
+    </p>
+    <button onclick="showLove()">Tap for Surprise 💝</button>
+</div>
+
+<script>
+    // Chocolate Rain
+    const chocoEmojis = ["🍫", "🍩", "🍪", "🍬"];
+
+    function createChocolate() {
+        const choco = document.createElement("div");
+        choco.classList.add("choco");
+        choco.innerHTML = chocoEmojis[Math.floor(Math.random() * chocoEmojis.length)];
+        choco.style.left = Math.random() * 100 + "vw";
+        choco.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(choco);
+
+        setTimeout(() => {
+            choco.remove();
+        }, 6000);
+    }
+
+    setInterval(createChocolate, 300);
+
+    // Button Surprise
+    function showLove() {
+        alert("I love you more than chocolates 🍫❤️\n– DM");
+    }
+</script>
+
+</body>
+</html>
